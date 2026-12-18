@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artistofilm · Andrei Remion, videographer &amp; photographer in Parañaque</title>
+<meta name="description" content="Artistofilm is Andrei Remion: brand videos, ads, reels, event coverage and photography for businesses in Parañaque and Metro Manila. Shot, edited and colour-graded by one filmmaker.">
+<link rel="canonical" href="https://artistofilm.github.io/">
+<meta name="theme-color" content="#1E111C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Artistofilm">
+<meta property="og:title" content="Artistofilm · Videos people stop scrolling for">
+<meta property="og:description" content="Brand videos, reels, events and photos by Andrei Remion, Parañaque City.">
+<meta property="og:url" content="https://artistofilm.github.io/">
+<meta property="og:image" content="https://artistofilm.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Artistofilm","description":"Video production, editing and photography for brands and events.","url":"https://artistofilm.github.io/","image":"https://artistofilm.github.io/assets/og-image.jpg","email":"remionandreiluis@gmail.com","telephone":"+639194477645","areaServed":"Metro Manila","address":{"@type":"PostalAddress","addressLocality":"Parañaque City","addressRegion":"Metro Manila","addressCountry":"PH"},"founder":{"@type":"Person","name":"Andrei Luis Remion"},"sameAs":["https://www.instagram.com/artistofilm/"]}</script>
+<link rel="icon" href="assets/brand/artistofilm-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#1E111C;--plum2:#2A1828;--cream:#F2E9DC;--mute:#B9AAB5;--rec:#FF5A36;--line:rgba(242,233,220,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--plum);color:var(--cream);line-height:1.6}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500}
+
+/* wordmark: the O is a record dot */
+.o{display:inline-block;width:.64em;height:.64em;border-radius:50%;background:var(--rec);margin:0 .045em;vertical-align:-.02em}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:stretch;height:52px;background:rgba(30,17,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .brand{display:flex;align-items:center;padding:0 22px;border-right:1px solid var(--line);text-decoration:none;font-family:Anton,sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.bar .brand i{font-style:normal;color:var(--rec)}
+.bar nav{display:flex;align-items:center;gap:26px;padding:0 22px;flex:1}
+.bar nav a{text-decoration:none;color:var(--mute)}
+.bar nav a:hover{color:var(--cream)}
+.bar .where{display:flex;align-items:center;padding:0 22px;color:var(--mute)}
+.bar .book{display:flex;align-items:center;gap:10px;padding:0 24px;background:var(--rec);color:#1A0C08;text-decoration:none;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.bar .book .dot{background:#1A0C08;animation:rec 1.4s infinite}
+@keyframes rec{50%{opacity:.25}}
+
+/* hero: name on plum left, photo right */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:100svh;padding-top:52px}
+.hero .txt{display:flex;flex-direction:column;justify-content:space-between;padding:56px 28px 36px;gap:40px}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;color:var(--mute)}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.2vw,46px);line-height:1.1;max-width:560px}
+.hero .sub em{color:var(--rec)}
+.hero p.lede{color:#D6CAD1;font-size:17px;max-width:460px;margin-top:18px}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(60px,10.4vw,170px);line-height:.85;letter-spacing:-.005em;white-space:nowrap}
+.hero .pic{position:relative;overflow:hidden;background:#000}
+.hero .pic img{position:absolute;inset:0;filter:saturate(.9) contrast(1.04)}
+.hero .pic .tc{position:absolute;top:18px;right:18px;background:rgba(0,0,0,.55);padding:5px 9px;color:var(--cream)}
+.hero .pic .cap{position:absolute;left:18px;bottom:16px;color:var(--cream);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .cta a{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;text-decoration:none;font-weight:600}
+.hero .cta .p{background:var(--rec);color:#1A0C08}
+.hero .cta .g{border:1px solid var(--line)}
+
+/* label bar used before every chapter */
+.label{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--plum)}
+.label .dot{color:var(--rec);margin-right:10px}
+
+/* profile */
+.profile{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:72px;align-items:center;padding:110px 0}
+.card{background:var(--plum2);padding:18px 18px 0;border:1px solid var(--line)}
+.card .ph{aspect-ratio:4/5;overflow:hidden}
+.card .ph img{filter:grayscale(.15) contrast(1.05)}
+.card .cap{display:flex;justify-content:space-between;padding:16px 2px 18px;color:var(--mute)}
+.card .cap b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;color:var(--cream);letter-spacing:.02em}
+.profile h2{font-size:clamp(44px,5.6vw,84px)}
+.profile h2 em{font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none;color:var(--rec);font-weight:500}
+.profile p.lead{font-size:18px;color:#DCD0D7;max-width:560px;margin:22px 0 30px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.roles span{border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.stats div{padding:20px 0 0}
+.stats b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:46px;line-height:1}
+.stats span{color:var(--mute)}
+
+/* chapter */
+.chapter{padding:0 0 110px}
+.chapter .big{position:relative;height:88svh;min-height:520px;overflow:hidden}
+.chapter .big img{filter:saturate(.9)}
+.chapter .head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;padding-top:44px}
+.chapter h3{font-size:clamp(46px,6.2vw,96px)}
+.chapter .head p{color:#D6CAD1;font-size:17px;max-width:520px}
+.credit{margin-top:16px;color:var(--mute)}
+.sig{margin-top:26px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:var(--cream)}
+.sig b .o{width:.5em;height:.5em}
+.sig b{font-family:Anton,sans-serif;font-style:normal;font-weight:400;letter-spacing:.04em;color:var(--rec)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:44px}
+.strip figure{aspect-ratio:4/5;overflow:hidden}
+.strip.wide figure{aspect-ratio:3/2}
+.strip img{transition:transform .8s}
+.strip figure:hover img{transform:scale(1.04)}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.vid{position:relative;aspect-ratio:9/12;overflow:hidden;border:0;background:#000;cursor:pointer;color:var(--cream);text-align:left;font:inherit}
+.vid img{opacity:.85;transition:transform .7s,opacity .3s}
+.vid:hover img,.vid:focus-visible img{transform:scale(1.04);opacity:1}
+.vid .play{position:absolute;left:16px;top:16px;width:54px;height:54px;border-radius:50%;background:var(--rec);display:grid;place-items:center;color:#1A0C08}
+.vid .t{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.vid .t b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.vid .t span{color:#D4C7CF}
+.vids.wide .vid{aspect-ratio:16/11}
+
+/* selected work (the section he liked) */
+.selected{padding:110px 0;background:var(--plum2);border-top:1px solid var(--line)}
+.selected h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,5vw,68px);line-height:1.05;margin:12px 0 40px}
+.reel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.reel figure{aspect-ratio:3/4;overflow:hidden}
+.reel img{transition:transform .7s}
+.reel figure:hover img{transform:scale(1.05)}
+.films{margin-top:48px;columns:2;column-gap:56px}
+.films li{list-style:none;break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-family:"Cormorant Garamond",serif;font-size:26px}
+.films li .mono{color:var(--mute);align-self:center}
+
+/* services + book */
+.services{padding:110px 0}
+.services h2{font-size:clamp(46px,6vw,92px)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.svc div{padding:26px 24px 26px 0;border-right:1px solid var(--line)}
+.svc div+div{padding-left:24px}
+.svc div:last-child{border-right:0}
+.svc b{display:block;font-size:21px;margin:12px 0 8px}
+.svc p{color:#CDBFC8;font-size:15px}
+.book{background:var(--rec);color:#1A0C08;padding:110px 0 90px}
+.book h2{font-size:clamp(64px,12vw,190px)}
+.book p{font-size:19px;max-width:560px;margin:24px 0 32px}
+.book .row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;background:#1A0C08;color:var(--cream);text-decoration:none;font-weight:600}
+.btn.line{background:none;color:#1A0C08;border:2px solid #1A0C08}
+.book .contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:13px}
+.book .contact a{color:#1A0C08}
+footer a{color:inherit;text-decoration:none}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 28px 40px;color:var(--mute)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);width:100%;margin:auto}
+dialog::backdrop{background:rgba(10,5,10,.88)}
+dialog .frame{position:relative;aspect-ratio:16/9;background:#000}
+dialog .frame.tall{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
+dialog iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog .x{display:flex;justify-content:space-between;align-items:center;color:var(--cream);padding:0 0 12px}
+dialog .acts{display:flex;gap:10px;align-items:center}
+dialog .acts a{color:var(--cream);padding:8px 12px}
+dialog button{background:none;border:1px solid var(--line);color:var(--cream);padding:8px 14px;cursor:pointer;font:inherit}
+
+html.motion h1{opacity:0}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hero .pic{order:-1;height:62svh}
+ .hero .txt{padding:36px 20px 28px}
+ .bar nav,.bar .where{display:none}
+ .bar .brand{flex:1;border:0}
+ .profile{grid-template-columns:1fr;gap:44px;padding:80px 0}
+ .card{max-width:380px}
+ .chapter .head{grid-template-columns:1fr;gap:16px}
+ .chapter .big{height:64svh}
+ .strip{grid-template-columns:1fr 1fr}
+ .vids{grid-template-columns:1fr 1fr}
+ .reel{grid-template-columns:repeat(3,1fr)}
+ .films{columns:1}
+ .svc{grid-template-columns:1fr 1fr}
+ .svc div{border-right:0;border-bottom:1px solid var(--line);padding:22px 0!important}
+ .label{padding:12px 20px}
+}
+@media (max-width:520px){.vids{grid-template-columns:1fr}.vids .vid{aspect-ratio:4/5}.svc{grid-template-columns:1fr}.hero .meta span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.bar .book .dot{animation:none}}
+</style>
+<script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'noModule' in HTMLScriptElement.prototype){d.classList.add('motion');setTimeout(function(){if(!window.__xdMotion)d.classList.remove('motion')},1500)}})();</script>
+</head>
+<body>
+
+<header class="bar">
+ <a class="brand" href="#top" aria-label="Artistofilm home">ARTIST<span class="o" aria-hidden="true"></span>FILM</a>
+ <nav class="mono"><a href="#about">About</a><a href="#work">Work</a><a href="#films">Films</a><a href="#services">Services</a></nav>
+ <span class="where mono">Parañaque · PH</span>
+ <a class="book mono" href="#book"><span class="dot"></span>Book Andrei</a>
+</header>
+
+<section class="hero" id="top">
+ <div class="txt">
+  <div class="meta mono"><span>Andrei Luis Remion</span><span>Video · Photo · Edit</span><span>Since 2019</span></div>
+  <div>
+   <p class="sub">Videos people <em>stop scrolling</em> for.</p>
+   <p class="lede">Ads, reels, events and photos for brands in Metro Manila. Shot, edited and colour-graded by one filmmaker.</p>
+   <div class="cta mono"><a class="p" href="#book">Book a shoot</a><a class="g" href="#work">Watch the work ↓</a></div>
+  </div>
+  <h1 aria-label="Artistofilm">ARTIST<b class="o" aria-hidden="true"></b>FILM</h1>
+ </div>
+ <div class="pic">
+  <img src="assets/work/street-rain-sisters.webp" alt="Two sisters in the rain on a Manila street, one standing, one crouching" fetchpriority="high">
+  <span class="tc mono">00:00:12:08</span>
+  <span class="cap mono">Street photo · by Andrei</span>
+ </div>
+</section>
+
+<div class="label mono" id="about"><span><span class="dot"></span>Profile</span><span>The person behind the camera</span></div>
+<div class="wrap">
+ <div class="profile">
+  <div class="card">
+   <div class="ph"><img src="assets/work/profile-andrei.webp" alt="Andrei Remion, portrait at night" loading="lazy"></div>
+   <div class="cap"><span class="mono">Andrei Luis Remion<br>@artistofilm</span><b>2025</b></div>
+  </div>
+  <div>
+   <span class="mono" style="color:var(--mute)">About</span>
+   <h2 class="display" style="margin-top:12px">I shoot it. I cut it. <em>You feel it.</em></h2>
+   <p class="lead">I'm Andrei, a filmmaker and photographer from Parañaque. I studied film and media, and for six years I've made ads, reels and brand videos for real businesses. On my own time I walk the streets and film the people most cameras skip.</p>
+   <div class="roles"><span>Director</span><span>Videographer</span><span>Editor &amp; colourist</span><span>Photographer</span><span>Retoucher</span></div>
+   <div class="stats">
+    <div><b>6+</b><span class="mono">Years in ads</span></div>
+    <div><b>10+</b><span class="mono">Brand videos</span></div>
+    <div><b>6</b><span class="mono">Short films</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="work"></div>
+<div class="label mono"><span><span class="dot"></span>Brand videos</span><span>Shot · Edited · Graded</span></div>
+<section class="chapter"><div class="wrap">
+ <div class="head" style="padding-top:64px">
+  <h3 class="display">Ads that sell aircon in a heatwave.</h3>
+  <div><p>Product ads, promos and explainers for appliance dealers, installers and local brands. Hooks in the first second, captions for watching on mute, cut for Reels and TikTok.</p>
+   <p class="credit mono">Midea · Daikin units · El Niño campaign · Site projects</p></div>
+ </div>
+ <div class="vids">
+  <button class="vid" data-id="1MFE0sjPmK_etGBvklE4p0JYER8ZBX33G" data-tall><img src="assets/work/v-heat-ad.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>“Dahil sa init lang, ₱22,500 ang nawawala”</b><span class="mono">Business ad</span></span></button>
+  <button class="vid" data-id="1RR_7SaiPL9_XNncY2GWR5f3MgR9YeaRf" data-tall><img src="assets/work/v-pov-editor.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>POV: editor and videographer</b><span class="mono">Behind the scenes</span></span></button>
+  <button class="vid" data-id="1zHoyvnqC-LTzitIfdEEB_T2ez9NlWdeC" data-tall><img src="assets/work/v-midea-window.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Midea window inverter</b><span class="mono">Motion graphics</span></span></button>
+  <button class="vid" data-id="1pPVId2FFjFJoPbk4T1cda-x_XlCqaPg7" data-tall><img src="assets/work/v-site-project.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Site project walkthrough</b><span class="mono">Vlog-style ad</span></span></button>
+  <button class="vid" data-id="1v8hzLjuAMkK0PnEWYj0mC-zHSfGOxY8r" data-tall><img src="assets/work/v-site-challenge.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>The challenge on this site</b><span class="mono">Installer series</span></span></button>
+  <button class="vid" data-id="114SKRQXyQ1wfT8FNoY6M12zxnNURBTb2" data-tall><img src="assets/work/v-el-nino.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>El Niño alert!</b><span class="mono">Campaign ad</span></span></button>
+ </div>
+ <p class="sig">Kinunan at inedit ng <b>ARTIST<span class="o"></span>FILM.</b></p>
+</div></section>
+
+<div class="label mono"><span><span class="dot"></span>#LabanSaKatiwalian</span><span>Photographer · 2025</span></div>
+<section class="chapter">
+ <div class="big"><img src="assets/work/rally-shield.webp" alt="A protester pushing against a police shield line in the rain" loading="lazy"></div>
+ <div class="wrap">
+  <div class="head">
+   <h3 class="display">Right up to the shield line.</h3>
+   <div><p>Documentary coverage of the anti-corruption rallies in Manila. The moments that only happen once, caught up close.</p>
+    <p class="credit mono">Manila · 2025 · Documentary photography</p></div>
+  </div>
+  <div class="strip">
+   <figure><img src="assets/work/rally-officer.webp" alt="A police officer in the crowd" loading="lazy"></figure>
+   <figure><img src="assets/work/rally-corruption-shirt.webp" alt="A protester in an 'Enjoy Corruption' shirt" loading="lazy"></figure>
+   <figure><img src="assets/work/rally-mask.webp" alt="A protester in a painted mask" loading="lazy"></figure>
+   <figure><img src="assets/work/rally-flag.webp" alt="A Philippine flag raised above the crowd" loading="lazy"></figure>
+  </div>
+  <p class="sig">Kinunan ng <b>ARTIST<span class="o"></span>FILM.</b></p>
+ </div>
+</section>
+
+<div class="label mono"><span><span class="dot"></span>Lookbook</span><span>Fashion · Streetwear</span></div>
+<section class="chapter"><div class="wrap">
+ <div class="head" style="padding-top:64px">
+  <h3 class="display">Streetwear that looks like it means it.</h3>
+  <div><p>Lookbook shoots for local clothing brands: models, styling and edits ready for the shop page and the feed.</p>
+   <p class="credit mono">Apparel lookbook · Photography &amp; retouching</p></div>
+ </div>
+ <div class="strip">
+  <figure><img src="assets/work/lookbook-chainlink.webp" alt="Model in an oversized graphic tee against a chain-link fence" loading="lazy"></figure>
+  <figure><img src="assets/work/lookbook-duo-white.webp" alt="Two models in white and black tees" loading="lazy"></figure>
+  <figure><img src="assets/work/lookbook-lips.webp" alt="Two models in lip-print tees" loading="lazy"></figure>
+  <figure><img src="assets/work/lookbook-trio.webp" alt="Three models on a city street" loading="lazy"></figure>
+ </div>
+ <p class="sig">Kinunan at inayos ng <b>ARTIST<span class="o"></span>FILM.</b></p>
+</div></section>
+
+<div class="label mono"><span><span class="dot"></span>Events &amp; places</span><span>Videographer · Editor</span></div>
+<section class="chapter"><div class="wrap">
+ <div class="head" style="padding-top:64px">
+  <h3 class="display">Make them wish they were there.</h3>
+  <div><p>Resort promos, company outings, product launches and YouTube episodes, edited the same week.</p>
+   <p class="credit mono">Grand de Raj · Inflatable Island · Auréa · Sir Jerry</p></div>
+ </div>
+ <div class="vids wide">
+  <button class="vid" data-id="1OXQLcvKBAiHhW6xyeTjqdPCW5Bd4SVxj"><img src="assets/work/v-grand-de-raj.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Grand de Raj</b><span class="mono">Venue film</span></span></button>
+  <button class="vid" data-id="1T-laAjwfvhM2WA8UWE_0uD586HYYf-Rc"><img src="assets/work/v-inflatable-island.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Inflatable Island</b><span class="mono">Company outing highlights</span></span></button>
+  <button class="vid" data-id="1dp0Q0Wp4onIC2xWoDdJxSdZKqTVxqFkB"><img src="assets/work/v-aurea.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Auréa</b><span class="mono">Product film</span></span></button>
+ </div>
+ <p class="sig">Inedit ng <b>ARTIST<span class="o"></span>FILM.</b></p>
+</div></section>
+
+<section class="selected" id="films"><div class="wrap">
+ <span class="mono" style="color:var(--mute)">Selected work</span>
+ <h2>Short films and street photos about real people.</h2>
+ <div class="reel">
+  <figure><img src="assets/work/street-neon-rain.webp" alt="Neon shop signs in the rain at night" loading="lazy"></figure>
+  <figure><img src="assets/work/street-plane-wreck.webp" alt="An old airplane wreck" loading="lazy"></figure>
+  <figure><img src="assets/work/street-fish-market.webp" alt="Fish market stall" loading="lazy"></figure>
+  <figure><img src="assets/work/street-girl-dog.webp" alt="A girl hugging a white dog" loading="lazy"></figure>
+  <figure><img src="assets/work/street-overpass.webp" alt="Children sitting on an overpass" loading="lazy"></figure>
+  <figure><img src="assets/work/street-van-window.webp" alt="A girl looking out of a van window" loading="lazy"></figure>
+ </div>
+ <ul class="films">
+  <li>A Moment Before Goodbye <span class="mono">2025</span></li>
+  <li>Unspoken Truths <span class="mono">2025</span></li>
+  <li>Fight Club: Men vs Self <span class="mono">2025</span></li>
+  <li>Rally #LabanSaKatiwalian <span class="mono">2025</span></li>
+  <li>City Breathing <span class="mono">2024</span></li>
+  <li>Weight of Quiet <span class="mono">2023</span></li>
+ </ul>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+ <span class="mono" style="color:var(--mute)">Services</span>
+ <h2 class="display" style="margin-top:12px">One person. The whole job.</h2>
+ <div class="svc">
+  <div><span class="mono" style="color:var(--rec)">01</span><b>Brand videos &amp; ads</b><p>Product ads, promos and founder stories, from script to final cut.</p></div>
+  <div><span class="mono" style="color:var(--rec)">02</span><b>Reels &amp; vlogs</b><p>Weekly short videos and YouTube episodes, edited with captions.</p></div>
+  <div><span class="mono" style="color:var(--rec)">03</span><b>Events &amp; places</b><p>Resorts, outings, launches and weddings, delivered the same week.</p></div>
+  <div><span class="mono" style="color:var(--rec)">04</span><b>Photos &amp; retouching</b><p>Lookbooks, products and portraits, edited and ready to post.</p></div>
+ </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+ <span class="mono">Now booking · Metro Manila and nearby</span>
+ <h2 class="display" style="margin-top:14px">Your idea? Kunan natin.</h2>
+ <p>Send the date, the place and what it's for. You'll get a plan and a fixed price within a day.</p>
+ <div class="row"><a class="btn" href="mailto:remionandreiluis@gmail.com?subject=Booking%20inquiry&amp;body=Date%3A%20%0APlace%3A%20%0AWhat%20it%27s%20for%3A%20%0A"><span class="dot" style="background:var(--rec)"></span>Email an inquiry</a><a class="btn line" href="https://wa.me/639194477645" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="viber://chat?number=%2B639194477645">Viber</a><a class="btn line" href="https://www.instagram.com/artistofilm/" target="_blank" rel="noopener">Instagram ↗</a></div>
+ <div class="contact mono"><a href="mailto:remionandreiluis@gmail.com">remionandreiluis@gmail.com</a><span>WhatsApp · Viber <a href="tel:+639194477645">0919 447 7645</a></span><a href="https://www.instagram.com/artistofilm/" target="_blank" rel="noopener">@artistofilm</a></div>
+</div></section>
+<footer class="mono"><span>Artist<span class="o"></span>film · Andrei Luis Remion · Parañaque City</span><a href="mailto:remionandreiluis@gmail.com">remionandreiluis@gmail.com</a></footer>
+
+<dialog id="player" aria-label="Video player">
+ <div class="x"><span class="mono" id="player-title"></span><span class="acts"><a class="mono" id="player-open" href="#" target="_blank" rel="noopener">Watch on Google Drive ↗</a><button type="button" id="player-close">Close ✕</button></span></div>
+ <div class="frame" id="player-frame"></div>
+</dialog>
+<script>
+(function(){
+ var dlg=document.getElementById('player'),frame=document.getElementById('player-frame'),title=document.getElementById('player-title');
+ function close(){dlg.close();frame.innerHTML='';}
+ document.querySelectorAll('.vid').forEach(function(b){
+  b.addEventListener('click',function(){
+   frame.className='frame'+(b.hasAttribute('data-tall')?' tall':'');
+   frame.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>';
+   title.textContent=b.querySelector('b').textContent;
+   document.getElementById('player-open').href='https://drive.google.com/file/d/'+b.dataset.id+'/view';
+   dlg.showModal();
+  });
+ });
+ document.getElementById('player-close').addEventListener('click',close);
+ dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
+ dlg.addEventListener('close',function(){frame.innerHTML='';});
+})();
+</script>
+<script type="module" src="assets/motion.js"></script>
+</body>
+</html>
