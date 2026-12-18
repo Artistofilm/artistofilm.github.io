@@ -215,8 +215,37 @@ dialog button{background:none;border:1px solid var(--line);color:var(--cream);pa
 .chapter .big{--open:1}
 .sx .chapter .big{clip-path:inset(calc((1 - var(--open)) * 18%) calc((1 - var(--open)) * 9%) round calc((1 - var(--open)) * 24px))}
 .sx .chapter .big img{transform:scale(calc(1.28 - var(--open) * .28))}
-.stamp{position:absolute;right:5%;top:8%;width:clamp(110px,14vw,170px);height:auto;z-index:2;color:var(--cream);will-change:transform}
+/* Artistofilm stamp (assets/stamp.js): circle, square or rect */
+.stamp{position:absolute;z-index:3;width:clamp(110px,13vw,168px);height:auto;color:var(--cream);pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
+.stamp.pos-tr{top:7%;right:4%}.stamp.pos-tl{top:7%;left:4%}.stamp.pos-br{bottom:7%;right:4%}.stamp.pos-bl{bottom:7%;left:4%}
 .stamp text{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:2.4px;fill:currentColor;text-transform:uppercase}
+.stamp .st-bg{fill:rgba(30,17,28,.55);stroke:currentColor;stroke-width:1.5}
+.stamp .st-line{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
+.stamp .st-dot{fill:#FF5A36}
+.stamp-rect{width:clamp(180px,19vw,250px)}
+.stamp-rect .st-big{font:400 34px Anton,Impact,sans-serif;letter-spacing:1.5px}
+.stamp-rect .st-small{font-size:10px;letter-spacing:2px;fill-opacity:.8}
+.st-blink{animation:rec 1.4s infinite}
+@media (prefers-reduced-motion:reduce){.st-blink{animation:none}}
+/* photo carousels (assets/carousel.js) */
+.spin-stack{position:relative;overflow-x:clip;display:flex;flex-direction:column;gap:10px;margin-top:48px;--h:clamp(190px,26vw,340px)}
+.spin-stack.tall{--h:clamp(300px,40vw,540px)}
+.spin-stack > .stamp.pos-tr{top:-46px;right:5%}.spin-stack > .stamp.pos-tl{top:-58px;left:5%}.spin-stack > .stamp.pos-br{bottom:-52px;right:5%}
+.spin{position:relative;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.spin.grabbing{cursor:grabbing}
+.spin:focus-visible{outline:2px solid var(--rec);outline-offset:-2px}
+.spin-track{display:flex;gap:10px;width:max-content;will-change:transform}
+.tile{flex:none;height:var(--h);overflow:hidden;background:#120A11}
+.tile img{height:100%;width:auto;max-width:none;transition:transform .7s,filter .4s;-webkit-user-drag:none}
+.spin:hover .tile img{filter:saturate(.7) brightness(.75)}
+.spin .tile:hover img{filter:none;transform:scale(1.04)}
+.sx .spin.rv{transform:translateX(7%)}
+.sx .spin.rv + .spin.rv{transform:translateX(-7%)}
+.sx .spin.rv.in{transform:none}
+.selected .spin-stack{margin-bottom:24px}
+.all{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:15px 24px;border:1px solid var(--rec);color:var(--rec);text-decoration:none}
+.all:hover{background:var(--rec);color:#1A0C08}
+.all span{transition:transform .3s}.all:hover span{transform:translateX(5px)}
 .book{overflow:hidden}
 .book h2{will-change:transform}
 @media (max-width:900px){.bar .now{display:none}.bar .tcb{display:none}}
@@ -234,16 +263,19 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
 .lb-x{background:none;border:1px solid var(--line);color:var(--cream);padding:8px 14px;cursor:pointer}
 .lb-x:hover{border-color:var(--rec);color:var(--rec)}
 .lb-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 80px 24px;min-height:0}
-.lb-fig img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:scale(.96);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.lb-fig img.from-l{transform:translateX(-40px)}
-.lb-fig img.from-r{transform:translateX(40px)}
-.lb-fig img.in{opacity:1;transform:none}
+.lb-pic{position:relative;display:inline-block;max-width:100%;opacity:0;transform:scale(.96);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.lb-pic.from-l{transform:translateX(-40px)}
+.lb-pic.from-r{transform:translateX(40px)}
+.lb-pic.in{opacity:1;transform:none}
+.lb-pic img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-pic .stamp{width:clamp(130px,15vw,190px)}
+.lb-pic .stamp.pos-br{bottom:14px;right:14px}
 .lb-cap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#D6CAD1;text-align:center;max-width:640px}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(30,17,28,.7);color:var(--cream);font-size:20px;cursor:pointer}
 .lb-nav:hover{background:var(--rec);color:#1A0C08;border-color:var(--rec)}
 .lb-prev{left:16px}.lb-next{right:16px}
 @media (max-width:640px){.lb-fig{padding:14px 10px 70px}.lb-nav{top:auto;bottom:16px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}}
-@media (prefers-reduced-motion:reduce){.lb-fig img{transition:none}}
+@media (prefers-reduced-motion:reduce){.lb-pic{transition:none}}
 </style>
 </head>
 <body>
@@ -251,7 +283,7 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
 <header class="bar">
  <a class="brand" href="#top" aria-label="Artistofilm home">ARTIST<span class="o" aria-hidden="true"></span>FILM</a>
  <span class="now mono" aria-hidden="true"><span class="dot"></span><span id="now">Artistofilm</span></span>
- <nav class="mono"><a href="#about">About</a><a href="#work">Work</a><a href="#films">Films</a><a href="#services">Services</a></nav>
+ <nav class="mono"><a href="#about">About</a><a href="#work">Work</a><a href="#films">Films</a><a href="videos.html">Videos</a><a href="#services">Services</a></nav>
  <span class="where mono">Parañaque · PH</span>
  <span class="tcb mono" id="tc" aria-hidden="true">00:00:00:00</span>
  <a class="book mono" href="#book"><span class="dot"></span>Book Andrei</a>
@@ -268,7 +300,7 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
   </div>
   <h1 aria-label="Artistofilm"><span class="h-a">ARTIST</span><b class="o" aria-hidden="true"></b><span class="h-b">FILM</span></h1>
  </div>
- <div class="pic">
+ <div class="pic" data-stamp="square" data-stamp-pos="br">
   <img src="assets/work/street-rain-sisters.webp" alt="Two sisters in the rain on a Manila street, one standing, one crouching" fetchpriority="high">
   <span class="tc mono">00:00:12:08</span>
   <span class="cap mono">Street photo · by Andrei</span>
@@ -317,19 +349,39 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
 
 <div class="label mono" data-chapter="#LabanSaKatiwalian"><span><span class="dot"></span>#LabanSaKatiwalian</span><span>Photographer · 2025</span></div>
 <section class="chapter">
- <div class="big"><svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="rgba(30,17,28,.55)" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#ring">Kinunan ng Artistofilm ● Parañaque ● 2025 ● </textPath></text><circle cx="100" cy="100" r="22" fill="#FF5A36"/></svg><img src="assets/work/rally-shield.webp" alt="A protester pushing against a police shield line in the rain" loading="lazy"></div>
+ <div class="big" data-stamp="circle" data-stamp-pos="tr"><img src="assets/work/rally-shield.webp" alt="A protester pushing against a police shield line in the rain" loading="lazy"></div>
  <div class="wrap">
   <div class="head">
    <h3 class="display">Right up to the shield line.</h3>
    <div><p>Documentary coverage of the anti-corruption rallies in Manila. The moments that only happen once, caught up close.</p>
     <p class="credit mono">Manila · 2025 · Documentary photography</p></div>
   </div>
-  <div class="strip">
-   <figure><img src="assets/work/rally-officer.webp" alt="A police officer in the crowd" loading="lazy"></figure>
-   <figure><img src="assets/work/rally-corruption-shirt.webp" alt="A protester in an 'Enjoy Corruption' shirt" loading="lazy"></figure>
-   <figure><img src="assets/work/rally-mask.webp" alt="A protester in a painted mask" loading="lazy"></figure>
-   <figure><img src="assets/work/rally-flag.webp" alt="A Philippine flag raised above the crowd" loading="lazy"></figure>
-  </div>
+ </div>
+<div class="spin-stack" data-stamp="rect" data-stamp-pos="tr">
+  <div class="spin" data-speed="30" data-dir="-1" data-start="0" tabindex="0" aria-label="Photo carousel. Drag or use arrow keys to spin.">
+  <div class="spin-track">
+   <figure class="tile"><img src="assets/work/rally-officer.webp" alt="A police officer in the crowd" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-corruption-shirt.webp" alt="A protester in an 'Enjoy Corruption' shirt" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-mask.webp" alt="A protester in a painted mask" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-flag.webp" alt="A Philippine flag raised above the crowd" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-police-line.webp" alt="Police holding the line as protesters push in" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-bw-signs.webp" alt="'Walang kulay ang korapsyon' sign in a black-and-white crowd" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-crowd.webp" alt="The rally crowd filling a Manila street" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-phone-shout.webp" alt="A man shouting, phone in hand, at the rally" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+  </div></div>
+  <div class="spin" data-speed="24" data-dir="1" data-start="180" tabindex="0" aria-label="Photo carousel. Drag or use arrow keys to spin.">
+  <div class="spin-track">
+   <figure class="tile"><img src="assets/work/rally-fist.webp" alt="A protester raising a fist in a masked crowd" width="1080" height="1376" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-skull-flag.webp" alt="Protesters waving a skull flag in the street" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-flooding-sign.webp" alt="'Stop flooding us with corruption' sign held up in the crowd" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-riot-helmets.webp" alt="Riot police helmets lined up at the barricade" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-kailangan.webp" alt="'Kailangan may managot' spray-painted on a wall" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-shirt-message.webp" alt="A protester with a handwritten message on his shirt" width="1080" height="1376" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-flag-college.webp" alt="A Philippine flag raised outside a college gate" width="1080" height="1377" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/rally-window-bars.webp" alt="An official watching from behind window bars" width="1080" height="1376" loading="lazy" decoding="async"></figure>
+  </div></div>
+</div>
+ <div class="wrap">
   <p class="sig">Kinunan ng <b>ARTIST<span class="o"></span>FILM.</b></p>
  </div>
 </section>
@@ -341,12 +393,19 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
   <div><p>Lookbook shoots for local clothing brands: models, styling and edits ready for the shop page and the feed.</p>
    <p class="credit mono">Apparel lookbook · Photography &amp; retouching</p></div>
  </div>
- <div class="strip">
-  <figure><img src="assets/work/lookbook-chainlink.webp" alt="Model in an oversized graphic tee against a chain-link fence" loading="lazy"></figure>
-  <figure><img src="assets/work/lookbook-duo-white.webp" alt="Two models in white and black tees" loading="lazy"></figure>
-  <figure><img src="assets/work/lookbook-lips.webp" alt="Two models in lip-print tees" loading="lazy"></figure>
-  <figure><img src="assets/work/lookbook-trio.webp" alt="Three models on a city street" loading="lazy"></figure>
- </div>
+</div>
+<div class="spin-stack tall" data-stamp="square" data-stamp-pos="br">
+  <div class="spin" data-speed="26" data-dir="-1" data-start="0" tabindex="0" aria-label="Photo carousel. Drag or use arrow keys to spin.">
+  <div class="spin-track">
+   <figure class="tile"><img src="assets/work/lookbook-chainlink.webp" alt="Model in an oversized graphic tee against a chain-link fence" width="828" height="1240" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/lookbook-river.webp" alt="Three models in brand tees by a river" width="1400" height="1070" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/lookbook-duo-white.webp" alt="Two models in white and black tees" width="1200" height="1800" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/lookbook-field.webp" alt="Model in a graphic tee beside a football field" width="1012" height="1800" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/lookbook-lips.webp" alt="Two models in lip-print tees" width="1200" height="1800" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/lookbook-trio.webp" alt="Three models on a city street" width="1012" height="1800" loading="lazy" decoding="async"></figure>
+  </div></div>
+</div>
+<div class="wrap">
  <p class="sig">Kinunan at inayos ng <b>ARTIST<span class="o"></span>FILM.</b></p>
 </div></section>
 
@@ -363,19 +422,45 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
   <button class="vid" data-id="1dp0Q0Wp4onIC2xWoDdJxSdZKqTVxqFkB"><img src="assets/work/v-aurea.webp" alt="" loading="lazy"><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t"><b>Auréa</b><span class="mono">Product film</span></span></button>
  </div>
  <p class="sig">Inedit ng <b>ARTIST<span class="o"></span>FILM.</b></p>
+ <a class="all mono" href="videos.html">See every video <span aria-hidden="true">→</span></a>
 </div></section>
 
 <section class="selected" id="films" data-chapter="Films"><div class="wrap">
  <span class="mono" style="color:var(--mute)">Selected work</span>
  <h2>Short films and street photos about real people.</h2>
- <div class="reel">
-  <figure><img src="assets/work/street-neon-rain.webp" alt="Neon shop signs in the rain at night" loading="lazy"></figure>
-  <figure><img src="assets/work/street-plane-wreck.webp" alt="An old airplane wreck" loading="lazy"></figure>
-  <figure><img src="assets/work/street-fish-market.webp" alt="Fish market stall" loading="lazy"></figure>
-  <figure><img src="assets/work/street-girl-dog.webp" alt="A girl hugging a white dog" loading="lazy"></figure>
-  <figure><img src="assets/work/street-overpass.webp" alt="Children sitting on an overpass" loading="lazy"></figure>
-  <figure><img src="assets/work/street-van-window.webp" alt="A girl looking out of a van window" loading="lazy"></figure>
- </div>
+</div>
+<div class="spin-stack" data-stamp="circle" data-stamp-pos="br">
+  <div class="spin" data-speed="32" data-dir="1" data-start="0" tabindex="0" aria-label="Photo carousel. Drag or use arrow keys to spin.">
+  <div class="spin-track">
+   <figure class="tile"><img src="assets/work/street-neon-rain.webp" alt="Neon shop signs in the rain at night" width="905" height="512" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-girl-dog.webp" alt="A girl hugging a white dog" width="402" height="495" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-plane-wreck.webp" alt="An old airplane wreck" width="611" height="456" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-overpass.webp" alt="Children sitting on an overpass" width="787" height="1400" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-fish-market.webp" alt="Fish market stall" width="712" height="407" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-cart-pull.webp" alt="A man pulling a cart past children on a bench" width="1080" height="846" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-green-rain.webp" alt="A cyclist crossing a rainy street" width="903" height="509" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-market-crowd.webp" alt="Shoppers at a crowded market stall" width="610" height="346" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-alley-kids.webp" alt="Children by a wall, in faded film tones" width="1080" height="845" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-shoe-stall.webp" alt="A delivery rider resting outside a shoe stall" width="604" height="374" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-sidecar-kids.webp" alt="Kids laughing in a sidecar" width="719" height="477" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-motion-blur.webp" alt="A man running through traffic in motion blur" width="866" height="504" loading="lazy" decoding="async"></figure>
+  </div></div>
+  <div class="spin" data-speed="26" data-dir="-1" data-start="260" tabindex="0" aria-label="Photo carousel. Drag or use arrow keys to spin.">
+  <div class="spin-track">
+   <figure class="tile"><img src="assets/work/street-bike-kids.webp" alt="Kids riding through traffic beside a cyclist" width="1080" height="846" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-umbrellas-above.webp" alt="Umbrellas in the rain, seen from above" width="903" height="515" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-guitar-vendor.webp" alt="A vendor carrying guitars down an empty road" width="1080" height="625" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-window-wave.webp" alt="A man waving, seen through a jeepney window" width="569" height="348" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-car-rain.webp" alt="A car's headlights in heavy night rain" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-van-window.webp" alt="A girl looking out of a van window" width="787" height="1400" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-fire-escape.webp" alt="Fire escape stairs at night in the rain" width="557" height="744" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-jeepney-ride.webp" alt="Passengers inside a speeding jeepney" width="883" height="506" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-umbrella-park.webp" alt="People under umbrellas in a park" width="1080" height="1440" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-train-window.webp" alt="A train passing with faces in the windows" width="914" height="511" loading="lazy" decoding="async"></figure>
+   <figure class="tile"><img src="assets/work/street-boy-alley.webp" alt="A boy walking down a quiet street" width="607" height="441" loading="lazy" decoding="async"></figure>
+  </div></div>
+</div>
+<div class="wrap">
  <ul class="films">
   <li>A Moment Before Goodbye <span class="mono">2025</span></li>
   <li>Unspoken Truths <span class="mono">2025</span></li>
@@ -428,7 +513,9 @@ dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
  dlg.addEventListener('close',function(){frame.innerHTML='';});
 })();
 </script>
-<script src="assets/scroll.js?v=3" defer></script>
-<script src="assets/lightbox.js?v=1" defer></script>
+<script src="assets/stamp.js?v=1" defer></script>
+<script src="assets/carousel.js?v=1" defer></script>
+<script src="assets/scroll.js?v=4" defer></script>
+<script src="assets/lightbox.js?v=2" defer></script>
 </body>
 </html>

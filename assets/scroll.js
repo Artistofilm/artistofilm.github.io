@@ -1,7 +1,7 @@
 // Artistofilm scroll motion. Plain JS, no library.
 // - Reveals: headlines rise word by word, cards and grids stagger in (IntersectionObserver).
 // - Scrubbed: hero wordmark splits and the record dot grows, chapter photos open like a shutter
-//   and zoom out, stamps rotate, booking headline slides, top-bar timecode + progress follow the scroll.
+//   and zoom out, circle stamps rotate, square stamps crawl, booking headline slides, top-bar timecode + progress follow the scroll.
 // Everything is visible without this file. Reduced-motion users get no movement, only the live timecode/label.
 (function () {
   var root = document.documentElement;
@@ -63,7 +63,7 @@
   var groups = [
     ['.profile .card', 0], ['.profile .roles span', 50], ['.stats > div', 90], ['.profile .lead', 0],
     ['.chapter .head p', 80], ['.strip figure', 90], ['.vid', 80], ['.sig', 0], ['.reel figure', 70],
-    ['.films li', 60], ['.svc > div', 90], ['.book p, .book .row, .book .contact', 90], ['.label', 0]
+    ['.films li', 60], ['.spin', 140], ['.svc > div', 90], ['.book p, .book .row, .book .contact', 90], ['.label', 0]
   ];
   groups.forEach(function (g) {
     var seen = new Map();
@@ -96,7 +96,8 @@
   var hero = document.querySelector('.hero');
   var heroImg = document.querySelector('.hero .pic img');
   var bigs = $('.chapter .big');
-  var stamps = $('.stamp');
+  var stamps = $('.stamp-circle');
+  var squares = $('.stamp-square');
   var slide = document.querySelector('.book h2');
   function prog01(el, a, b) { // 0 when el top hits a*vh, 1 when it hits b*vh
     var r = el.getBoundingClientRect(), y = r.top / innerHeight;
@@ -118,6 +119,12 @@
     stamps.forEach(function (s) {
       var r = s.getBoundingClientRect();
       s.style.transform = 'rotate(' + ((r.top / innerHeight) * -140).toFixed(1) + 'deg)';
+    });
+    squares.forEach(function (s) { // words crawl around the square border
+      var c = s._crawl; if (!c || !c.len) return;
+      var o = (((s.getBoundingClientRect().top / innerHeight) * -c.len * 0.9) % c.len + c.len) % c.len;
+      c.a.setAttribute('startOffset', o.toFixed(1));
+      c.b.setAttribute('startOffset', (o - c.len).toFixed(1));
     });
     if (slide) {
       var q = prog01(slide, 1.0, 0.62);

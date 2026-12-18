@@ -1,0 +1,41 @@
+# Keeps videos.html in step with the Artistofilm Google Drive folder.
+# Runs every 3 hours, and any time from the Actions tab ("Run workflow").
+# It only commits when something in Drive changed (new video, renamed file or folder, removed video).
+name: Sync videos from Google Drive
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-videos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the Drive folder
+        run: python .github/scripts/sync_videos.py
+
+      - name: Save changes
+        run: |
+          if git diff --quiet -- videos.json; then
+            echo "Drive unchanged, nothing to update."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          git commit -m "Update videos from Google Drive"
+          git push
