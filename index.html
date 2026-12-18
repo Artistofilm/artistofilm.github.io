@@ -132,7 +132,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .svc b{display:block;font-size:21px;margin:12px 0 8px}
 .svc p{color:#CDBFC8;font-size:15px}
 .book{background:var(--rec);color:#1A0C08;padding:110px 0 90px}
-.book h2{font-size:clamp(64px,12vw,190px)}
+.book h2{font-size:clamp(56px,9.6vw,150px);max-width:100%}
 .book p{font-size:19px;max-width:560px;margin:24px 0 32px}
 .book .row{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;background:#1A0C08;color:var(--cream);text-decoration:none;font-weight:600}
@@ -153,7 +153,6 @@ dialog .acts{display:flex;gap:10px;align-items:center}
 dialog .acts a{color:var(--cream);padding:8px 12px}
 dialog button{background:none;border:1px solid var(--line);color:var(--cream);padding:8px 14px;cursor:pointer;font:inherit}
 
-html.motion h1{opacity:0}
 @media (max-width:900px){
  .hero{grid-template-columns:1fr}
  .hero .pic{order:-1;height:62svh}
@@ -174,16 +173,89 @@ html.motion h1{opacity:0}
 }
 @media (max-width:520px){.vids{grid-template-columns:1fr}.vids .vid{aspect-ratio:4/5}.svc{grid-template-columns:1fr}.hero .meta span:last-child{display:none}}
 @media (prefers-reduced-motion:reduce){.bar .book .dot{animation:none}}
+
+/* ---------- scroll motion (only when assets/scroll.js runs: html.sx) ---------- */
+.bar{flex-wrap:nowrap}
+.bar .now{display:flex;align-items:center;gap:8px;padding:0 22px;border-right:1px solid var(--line);min-width:190px;white-space:nowrap;overflow:hidden}
+.bar .now .dot{color:var(--rec);animation:rec 1.4s infinite}
+.bar .now span:last-child{display:inline-block}
+.bar .now .flip{animation:flip .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.bar .tcb{display:flex;align-items:center;padding:0 22px;color:var(--cream);font-variant-numeric:tabular-nums;border-left:1px solid var(--line)}
+.bar .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rec);transform-origin:0 50%;transform:scaleX(0)}
+.bar .ticks{position:absolute;left:0;right:0;bottom:-7px;height:6px;background:repeating-linear-gradient(90deg,rgba(242,233,220,.22) 0 1px,transparent 1px 48px);pointer-events:none}
+.hero .txt{overflow:hidden}
+.hero h1 .h-a,.hero h1 .h-b{display:inline-block}
+.sx .hero h1 .h-a{transform:translateX(calc(var(--h,0) * -22%))}
+.sx .hero h1 .h-b{transform:translateX(calc(var(--h,0) * 22%))}
+.sx .hero h1 .o{transform:scale(calc(1 + var(--h,0) * 2.2));transform-origin:50% 55%}
+.hero .pic img{will-change:transform}
+.sx .hero h1{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.sx.ready .hero h1{opacity:1;transform:none}
+.sx .hero .meta,.sx .hero .lede,.sx .hero .cta{opacity:0;transform:translateY(16px);transition:opacity .7s ease .5s,transform .8s cubic-bezier(.2,.8,.2,1) .5s}
+.sx.ready .hero .meta,.sx.ready .hero .lede,.sx.ready .hero .cta{opacity:1;transform:none}
+.sx .hero .pic{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.sx.ready .hero .pic{clip-path:inset(0 0 0 0)}
+/* headlines: masked words */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .w > i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.split.in .w > i{transform:none}
+.hero .sub.split .w > i{transition-duration:1s}
+.sx.ready .hero .sub .w > i{transform:none}
+/* generic reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.label.rv{transform:translateX(-24px)}
+.label.rv.in{transform:none}
+.reel figure.rv,.strip figure.rv{transform:translateY(60px) scale(.96)}
+.reel figure.rv.in,.strip figure.rv.in{transform:none}
+.films li.rv{transform:translateX(-30px)}
+.films li.rv.in{transform:none}
+/* chapter photo: shutter opens and zooms out as you scroll */
+.chapter .big{--open:1}
+.sx .chapter .big{clip-path:inset(calc((1 - var(--open)) * 18%) calc((1 - var(--open)) * 9%) round calc((1 - var(--open)) * 24px))}
+.sx .chapter .big img{transform:scale(calc(1.28 - var(--open) * .28))}
+.stamp{position:absolute;right:5%;top:8%;width:clamp(110px,14vw,170px);height:auto;z-index:2;color:var(--cream);will-change:transform}
+.stamp text{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:2.4px;fill:currentColor;text-transform:uppercase}
+.book{overflow:hidden}
+.book h2{will-change:transform}
+@media (max-width:900px){.bar .now{display:none}.bar .tcb{display:none}}
+@media (prefers-reduced-motion:reduce){.bar .now .dot{animation:none}}
+
+/* ---------- photo viewer ---------- */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+html.lb-open{overflow:hidden}
+dialog.lb{position:fixed;inset:0;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(14,7,13,.96);color:var(--cream);overflow:hidden}
+dialog.lb::backdrop{background:transparent}
+dialog.lb[open]{display:grid;grid-template-rows:auto 1fr}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.lb-n{color:var(--mute)}
+.lb-x{background:none;border:1px solid var(--line);color:var(--cream);padding:8px 14px;cursor:pointer}
+.lb-x:hover{border-color:var(--rec);color:var(--rec)}
+.lb-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 80px 24px;min-height:0}
+.lb-fig img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:scale(.96);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.lb-fig img.from-l{transform:translateX(-40px)}
+.lb-fig img.from-r{transform:translateX(40px)}
+.lb-fig img.in{opacity:1;transform:none}
+.lb-cap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#D6CAD1;text-align:center;max-width:640px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(30,17,28,.7);color:var(--cream);font-size:20px;cursor:pointer}
+.lb-nav:hover{background:var(--rec);color:#1A0C08;border-color:var(--rec)}
+.lb-prev{left:16px}.lb-next{right:16px}
+@media (max-width:640px){.lb-fig{padding:14px 10px 70px}.lb-nav{top:auto;bottom:16px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}}
+@media (prefers-reduced-motion:reduce){.lb-fig img{transition:none}}
 </style>
-<script>(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'noModule' in HTMLScriptElement.prototype){d.classList.add('motion');setTimeout(function(){if(!window.__xdMotion)d.classList.remove('motion')},1500)}})();</script>
 </head>
 <body>
 
 <header class="bar">
  <a class="brand" href="#top" aria-label="Artistofilm home">ARTIST<span class="o" aria-hidden="true"></span>FILM</a>
+ <span class="now mono" aria-hidden="true"><span class="dot"></span><span id="now">Artistofilm</span></span>
  <nav class="mono"><a href="#about">About</a><a href="#work">Work</a><a href="#films">Films</a><a href="#services">Services</a></nav>
  <span class="where mono">Parañaque · PH</span>
+ <span class="tcb mono" id="tc" aria-hidden="true">00:00:00:00</span>
  <a class="book mono" href="#book"><span class="dot"></span>Book Andrei</a>
+ <i class="prog" aria-hidden="true"></i><i class="ticks" aria-hidden="true"></i>
 </header>
 
 <section class="hero" id="top">
@@ -194,7 +266,7 @@ html.motion h1{opacity:0}
    <p class="lede">Ads, reels, events and photos for brands in Metro Manila. Shot, edited and colour-graded by one filmmaker.</p>
    <div class="cta mono"><a class="p" href="#book">Book a shoot</a><a class="g" href="#work">Watch the work ↓</a></div>
   </div>
-  <h1 aria-label="Artistofilm">ARTIST<b class="o" aria-hidden="true"></b>FILM</h1>
+  <h1 aria-label="Artistofilm"><span class="h-a">ARTIST</span><b class="o" aria-hidden="true"></b><span class="h-b">FILM</span></h1>
  </div>
  <div class="pic">
   <img src="assets/work/street-rain-sisters.webp" alt="Two sisters in the rain on a Manila street, one standing, one crouching" fetchpriority="high">
@@ -203,7 +275,7 @@ html.motion h1{opacity:0}
  </div>
 </section>
 
-<div class="label mono" id="about"><span><span class="dot"></span>Profile</span><span>The person behind the camera</span></div>
+<div class="label mono" id="about" data-chapter="Profile"><span><span class="dot"></span>Profile</span><span>The person behind the camera</span></div>
 <div class="wrap">
  <div class="profile">
   <div class="card">
@@ -225,7 +297,7 @@ html.motion h1{opacity:0}
 </div>
 
 <div id="work"></div>
-<div class="label mono"><span><span class="dot"></span>Brand videos</span><span>Shot · Edited · Graded</span></div>
+<div class="label mono" data-chapter="Brand videos"><span><span class="dot"></span>Brand videos</span><span>Shot · Edited · Graded</span></div>
 <section class="chapter"><div class="wrap">
  <div class="head" style="padding-top:64px">
   <h3 class="display">Ads that sell aircon in a heatwave.</h3>
@@ -243,9 +315,9 @@ html.motion h1{opacity:0}
  <p class="sig">Kinunan at inedit ng <b>ARTIST<span class="o"></span>FILM.</b></p>
 </div></section>
 
-<div class="label mono"><span><span class="dot"></span>#LabanSaKatiwalian</span><span>Photographer · 2025</span></div>
+<div class="label mono" data-chapter="#LabanSaKatiwalian"><span><span class="dot"></span>#LabanSaKatiwalian</span><span>Photographer · 2025</span></div>
 <section class="chapter">
- <div class="big"><img src="assets/work/rally-shield.webp" alt="A protester pushing against a police shield line in the rain" loading="lazy"></div>
+ <div class="big"><svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="rgba(30,17,28,.55)" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#ring">Kinunan ng Artistofilm ● Parañaque ● 2025 ● </textPath></text><circle cx="100" cy="100" r="22" fill="#FF5A36"/></svg><img src="assets/work/rally-shield.webp" alt="A protester pushing against a police shield line in the rain" loading="lazy"></div>
  <div class="wrap">
   <div class="head">
    <h3 class="display">Right up to the shield line.</h3>
@@ -262,7 +334,7 @@ html.motion h1{opacity:0}
  </div>
 </section>
 
-<div class="label mono"><span><span class="dot"></span>Lookbook</span><span>Fashion · Streetwear</span></div>
+<div class="label mono" data-chapter="Lookbook"><span><span class="dot"></span>Lookbook</span><span>Fashion · Streetwear</span></div>
 <section class="chapter"><div class="wrap">
  <div class="head" style="padding-top:64px">
   <h3 class="display">Streetwear that looks like it means it.</h3>
@@ -278,7 +350,7 @@ html.motion h1{opacity:0}
  <p class="sig">Kinunan at inayos ng <b>ARTIST<span class="o"></span>FILM.</b></p>
 </div></section>
 
-<div class="label mono"><span><span class="dot"></span>Events &amp; places</span><span>Videographer · Editor</span></div>
+<div class="label mono" data-chapter="Events &amp; places"><span><span class="dot"></span>Events &amp; places</span><span>Videographer · Editor</span></div>
 <section class="chapter"><div class="wrap">
  <div class="head" style="padding-top:64px">
   <h3 class="display">Make them wish they were there.</h3>
@@ -293,7 +365,7 @@ html.motion h1{opacity:0}
  <p class="sig">Inedit ng <b>ARTIST<span class="o"></span>FILM.</b></p>
 </div></section>
 
-<section class="selected" id="films"><div class="wrap">
+<section class="selected" id="films" data-chapter="Films"><div class="wrap">
  <span class="mono" style="color:var(--mute)">Selected work</span>
  <h2>Short films and street photos about real people.</h2>
  <div class="reel">
@@ -314,7 +386,7 @@ html.motion h1{opacity:0}
  </ul>
 </div></section>
 
-<section class="services" id="services"><div class="wrap">
+<section class="services" id="services" data-chapter="Services"><div class="wrap">
  <span class="mono" style="color:var(--mute)">Services</span>
  <h2 class="display" style="margin-top:12px">One person. The whole job.</h2>
  <div class="svc">
@@ -325,7 +397,7 @@ html.motion h1{opacity:0}
  </div>
 </div></section>
 
-<section class="book" id="book"><div class="wrap">
+<section class="book" id="book" data-chapter="Book"><div class="wrap">
  <span class="mono">Now booking · Metro Manila and nearby</span>
  <h2 class="display" style="margin-top:14px">Your idea? Kunan natin.</h2>
  <p>Send the date, the place and what it's for. You'll get a plan and a fixed price within a day.</p>
@@ -356,6 +428,7 @@ html.motion h1{opacity:0}
  dlg.addEventListener('close',function(){frame.innerHTML='';});
 })();
 </script>
-<script type="module" src="assets/motion.js"></script>
+<script src="assets/scroll.js?v=3" defer></script>
+<script src="assets/lightbox.js?v=1" defer></script>
 </body>
 </html>
